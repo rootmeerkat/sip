@@ -1,0 +1,50 @@
+{
+  "plan": "subscription",
+  "output": {
+    "level": "normal"
+  },
+  "cacheWriteMultiplier": 1.25,
+  "cacheReadMultiplier": 0.1,
+  "estimateInputRate": 3,
+  "compression": {
+    "stripAnsi": true,
+    "collapseBlankLines": true,
+    "trimTrailingWhitespace": true,
+    "capHugeOutput": true,
+    "hugeOutputBytes": 120000,
+    "headKeepBytes": 60000,
+    "tailKeepBytes": 20000,
+    "tools": ["Bash", "WebFetch", "Grep"],
+    "fields": ["stdout", "stderr", "content", "output", "text", "result"]
+  },
+  "dedupe": {
+    "enabled": true,
+    "tools": ["Read"]
+  },
+  "diffReads": {
+    "enabled": true,
+    "maxBytes": 400000,
+    "minShrink": 0.25,
+    "context": 2
+  },
+  "outputDedupe": {
+    "enabled": true,
+    "tools": ["Bash", "Grep", "WebFetch"],
+    "minBytes": 500
+  },
+  "preToolCaps": {
+    "enabled": false,
+    "readMaxLines": 2000
+  },
+  "routing": {
+    "enabled": false,
+    "mainModel": "claude-opus-4-8",
+    "roles": {
+      "explorer": "haiku",
+      "planner": "sonnet",
+      "validator": "haiku",
+      "coder": "opus"
+    }
+  },
+  "rates": {}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "sip",
+  "version": "1.0.0",
+  "description": "Token-saving edge tool and savings dashboard for Claude Code",
+  "type": "module",
+  "bin": {
+    "sip": "bin/sip.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "hooks",
+    "config.default.json"
+  ],
+  "license": "MIT"
+}
